@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-csf
-        VERSION "0.1.1"
+        VERSION "0.1.2"
         DESCRIPTION "Confluence Storage Format grammar for Tree Sitter"
         HOMEPAGE_URL "https://github.com/foamscience/tree-sitter-csf"
         LANGUAGES C)
