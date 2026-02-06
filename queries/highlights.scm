@@ -1,42 +1,47 @@
 ; Confluence Storage Format - Syntax Highlighting Queries
+;
+; IMPORTANT: Do NOT add per-token tag delimiter patterns like:
+;   "<" @tag.delimiter   ">" @tag.delimiter
+; These create child-level extmarks with different highlight groups that
+; fragment parent-level conceal into multiple groups, each producing
+; its own conceal icon (e.g. "ℹℹℹ" instead of "ℹ").
+;
+; Tag structure is fully concealed, so highlighting it is unnecessary.
+; Only content visible after conceal needs highlighting.
 
-; --- Tags ---
+; --- Content inside formatted elements ---
 
-; ac: namespace tags (Confluence-specific elements)
-(ac_start_tag (ac_tag_name) @tag.builtin)
-(ac_end_tag (ac_tag_name) @tag.builtin)
-(ac_empty_tag (ac_tag_name) @tag.builtin)
+; Bold text
+(element (STag (Name) @_n) (content (CharData) @markup.strong) (#eq? @_n "strong"))
 
-; ri: namespace tags (resource identifiers)
-(ri_start_tag (ri_tag_name) @tag.attribute)
-(ri_end_tag (ri_tag_name) @tag.attribute)
-(ri_empty_tag (ri_tag_name) @tag.attribute)
+; Italic text
+(element (STag (Name) @_n) (content (CharData) @markup.italic) (#eq? @_n "em"))
 
-; Standard XHTML tags
-(STag (Name) @tag)
-(ETag (Name) @tag)
-(EmptyElemTag (Name) @tag)
+; Inline code
+(element (STag (Name) @_n) (content (CharData) @markup.raw) (#eq? @_n "code"))
 
-; --- Tag delimiters ---
-"<" @tag.delimiter
-"</" @tag.delimiter
-">" @tag.delimiter
-"/>" @tag.delimiter
+; Strikethrough text
+(element (STag (Name) @_n) (content (CharData) @markup.strikethrough) (#eq? @_n "s"))
 
-; --- Attributes ---
-(Attribute (Name) @tag.attribute)
-(AttValue) @string
+; Heading text
+(element (STag (Name) @_n) (content (CharData) @markup.heading.1) (#eq? @_n "h1"))
+(element (STag (Name) @_n) (content (CharData) @markup.heading.2) (#eq? @_n "h2"))
+(element (STag (Name) @_n) (content (CharData) @markup.heading.3) (#eq? @_n "h3"))
+(element (STag (Name) @_n) (content (CharData) @markup.heading.4) (#eq? @_n "h4"))
+(element (STag (Name) @_n) (content (CharData) @markup.heading.5) (#eq? @_n "h5"))
+(element (STag (Name) @_n) (content (CharData) @markup.heading.6) (#eq? @_n "h6"))
 
-; Highlight ac:name attribute value as a semantic identifier
-(Attribute
-  (Name) @_attr_name
-  (AttValue) @markup.heading
-  (#eq? @_attr_name "ac:name"))
+; Link text
+(element (STag (Name) @_n) (content (CharData) @markup.link) (#eq? @_n "a"))
+
+; Blockquote text
+(element (STag (Name) @_n) (content (CharData) @markup.quote) (#eq? @_n "blockquote"))
 
 ; --- CDATA ---
-(CDStart) @module
-(CDEnd) @module
-(CData) @markup.raw
+(CDSect (CData) @markup.raw)
+
+; Math content (CDATA body in mathblock, parameter body in mathinline)
+(CDSect (CData) @markup.math)
 
 ; --- References ---
 (EntityRef) @constant
