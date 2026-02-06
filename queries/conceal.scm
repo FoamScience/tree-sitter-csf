@@ -1,8 +1,9 @@
 ; Confluence Storage Format - Conceal Queries
 ;
-; Strategy: conceal each child node individually instead of using
-; pattern-level #set! on parent nodes. This avoids conceal fragmentation
-; when highlight extmarks create different groups within a parent region.
+; Pattern: use (STag (Name) @_n) @conceal (#eq? @_n "tag") to match on
+; the Name child (pure text like "p") and conceal the parent STag node.
+; Never use #match? on STag/ETag directly — their text includes delimiters
+; (e.g., "<p>" not "p") which breaks anchored regex patterns.
 
 ; ══════════════════════════════════════════════════════════════════════
 ; XHTML Headings: <hN>text</hN> → icon + space + text
@@ -12,84 +13,88 @@
 (element (STag "<" @conceal (Name) @_n) (#eq? @_n "h1") (#set! conceal "󰉫"))
 (element (STag (Name) @conceal) (#eq? @conceal "h1") (#set! conceal ""))
 (element (STag (Name) @_n ">" @conceal) (#eq? @_n "h1") (#set! conceal " "))
-(element (ETag) @conceal (#match? @conceal "h1") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "h1") (#set! conceal ""))
 
 ; h2
 (element (STag "<" @conceal (Name) @_n) (#eq? @_n "h2") (#set! conceal "󰉬"))
 (element (STag (Name) @conceal) (#eq? @conceal "h2") (#set! conceal ""))
 (element (STag (Name) @_n ">" @conceal) (#eq? @_n "h2") (#set! conceal " "))
-(element (ETag) @conceal (#match? @conceal "h2") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "h2") (#set! conceal ""))
 
 ; h3
 (element (STag "<" @conceal (Name) @_n) (#eq? @_n "h3") (#set! conceal "󰉭"))
 (element (STag (Name) @conceal) (#eq? @conceal "h3") (#set! conceal ""))
 (element (STag (Name) @_n ">" @conceal) (#eq? @_n "h3") (#set! conceal " "))
-(element (ETag) @conceal (#match? @conceal "h3") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "h3") (#set! conceal ""))
 
 ; h4
 (element (STag "<" @conceal (Name) @_n) (#eq? @_n "h4") (#set! conceal "󰉮"))
 (element (STag (Name) @conceal) (#eq? @conceal "h4") (#set! conceal ""))
 (element (STag (Name) @_n ">" @conceal) (#eq? @_n "h4") (#set! conceal " "))
-(element (ETag) @conceal (#match? @conceal "h4") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "h4") (#set! conceal ""))
 
 ; h5
 (element (STag "<" @conceal (Name) @_n) (#eq? @_n "h5") (#set! conceal "󰉯"))
 (element (STag (Name) @conceal) (#eq? @conceal "h5") (#set! conceal ""))
 (element (STag (Name) @_n ">" @conceal) (#eq? @_n "h5") (#set! conceal " "))
-(element (ETag) @conceal (#match? @conceal "h5") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "h5") (#set! conceal ""))
 
 ; h6
 (element (STag "<" @conceal (Name) @_n) (#eq? @_n "h6") (#set! conceal "󰉰"))
 (element (STag (Name) @conceal) (#eq? @conceal "h6") (#set! conceal ""))
 (element (STag (Name) @_n ">" @conceal) (#eq? @_n "h6") (#set! conceal " "))
-(element (ETag) @conceal (#match? @conceal "h6") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "h6") (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; Inline formatting: tags hidden, content styled via highlights.scm
 ; ══════════════════════════════════════════════════════════════════════
 
-(element (STag) @conceal (#match? @conceal "strong|em|code|^s$") (#set! conceal ""))
-(element (ETag) @conceal (#match? @conceal "strong|em|code|^s$") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal (#any-of? @_n "strong" "em" "code" "s") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#any-of? @_n "strong" "em" "code" "s") (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; Invisible tags (structural wrappers)
 ; ══════════════════════════════════════════════════════════════════════
 
-(element (STag) @conceal (#match? @conceal "^(p|u|ul|ol|table|tr|tbody|thead|span|div|pre|sup|sub)$") (#set! conceal ""))
-(element (ETag) @conceal (#match? @conceal "^(p|u|ul|ol|table|tr|tbody|thead|span|div|pre|sup|sub)$") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal
+  (#any-of? @_n "p" "u" "ul" "ol" "table" "tr" "tbody" "thead" "span" "div" "pre" "sup" "sub")
+  (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal
+  (#any-of? @_n "p" "u" "ul" "ol" "table" "tr" "tbody" "thead" "span" "div" "pre" "sup" "sub")
+  (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; List items: <li> → bullet
 ; ══════════════════════════════════════════════════════════════════════
 
-(element (STag) @conceal (#match? @conceal "^li$") (#set! conceal "●"))
-(element (ETag) @conceal (#match? @conceal "^li$") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal (#eq? @_n "li") (#set! conceal "●"))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "li") (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; Block elements
 ; ══════════════════════════════════════════════════════════════════════
 
-(element (STag) @conceal (#match? @conceal "blockquote") (#set! conceal "▎"))
-(element (ETag) @conceal (#match? @conceal "blockquote") (#set! conceal ""))
-(element (EmptyElemTag) @conceal (#match? @conceal "^hr$") (#set! conceal "─"))
-(element (EmptyElemTag) @conceal (#match? @conceal "^br$") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal (#eq? @_n "blockquote") (#set! conceal "▎"))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "blockquote") (#set! conceal ""))
+(element (EmptyElemTag (Name) @_n) @conceal (#eq? @_n "hr") (#set! conceal "─"))
+(element (EmptyElemTag (Name) @_n) @conceal (#eq? @_n "br") (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; Links & images
 ; ══════════════════════════════════════════════════════════════════════
 
-(element (STag) @conceal (#match? @conceal "^a$") (#set! conceal ""))
-(element (ETag) @conceal (#match? @conceal "^a$") (#set! conceal ""))
-(element (EmptyElemTag) @conceal (#match? @conceal "^img$") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal (#eq? @_n "a") (#set! conceal ""))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "a") (#set! conceal ""))
+(element (EmptyElemTag (Name) @_n) @conceal (#eq? @_n "img") (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; Table cells
 ; ══════════════════════════════════════════════════════════════════════
 
-(element (STag) @conceal (#match? @conceal "^td$") (#set! conceal "│"))
-(element (ETag) @conceal (#match? @conceal "^td$") (#set! conceal ""))
-(element (STag) @conceal (#match? @conceal "^th$") (#set! conceal "┃"))
-(element (ETag) @conceal (#match? @conceal "^th$") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal (#eq? @_n "td") (#set! conceal "│"))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "td") (#set! conceal ""))
+(element (STag (Name) @_n) @conceal (#eq? @_n "th") (#set! conceal "┃"))
+(element (ETag (Name) @_n) @conceal (#eq? @_n "th") (#set! conceal ""))
 
 ; ══════════════════════════════════════════════════════════════════════
 ; Metadata comments
@@ -98,7 +103,7 @@
 (Comment) @conceal (#set! conceal "…")
 
 ; ══════════════════════════════════════════════════════════════════════
-; AC: Structured macros — conceal start/end tags individually
+; AC: Structured macros — conceal start/end tags
 ; ══════════════════════════════════════════════════════════════════════
 
 ; Info panel
