@@ -1,0 +1,111 @@
+================================================================================
+Link with ri:page child
+================================================================================
+<ac:link><ri:page ri:content-title="Target" /></ac:link>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag (ac_tag_name))
+    (content
+      (ri_element
+        (ri_empty_tag
+          (ri_tag_name)
+          (Attribute (Name) (AttValue)))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Link with anchor and page
+================================================================================
+<ac:link ac:anchor="section1"><ri:page ri:content-title="Page" /><ac:plain-text-body>link text</ac:plain-text-body></ac:link>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ri_element
+        (ri_empty_tag
+          (ri_tag_name)
+          (Attribute (Name) (AttValue))))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Image with attachment
+================================================================================
+<ac:image><ri:attachment ri:filename="photo.png" /></ac:image>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag (ac_tag_name))
+    (content
+      (ri_element
+        (ri_empty_tag
+          (ri_tag_name)
+          (Attribute (Name) (AttValue)))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Layout with sections and columns
+================================================================================
+<ac:layout><ac:layout-section ac:type="two_equal"><ac:layout-cell><p>Left</p></ac:layout-cell><ac:layout-cell><p>Right</p></ac:layout-cell></ac:layout-section></ac:layout>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag (ac_tag_name))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content
+          (ac_element
+            (ac_start_tag (ac_tag_name))
+            (content
+              (element
+                (STag (Name))
+                (content (CharData))
+                (ETag (Name))))
+            (ac_end_tag (ac_tag_name)))
+          (ac_element
+            (ac_start_tag (ac_tag_name))
+            (content
+              (element
+                (STag (Name))
+                (content (CharData))
+                (ETag (Name))))
+            (ac_end_tag (ac_tag_name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Mixed HTML and AC elements
+================================================================================
+<div><p>Text</p><ac:emoticon ac:name="smile" /><p>More</p></div>
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (STag (Name))
+    (content
+      (element
+        (STag (Name))
+        (content (CharData))
+        (ETag (Name)))
+      (ac_element
+        (ac_empty_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue))))
+      (element
+        (STag (Name))
+        (content (CharData))
+        (ETag (Name))))
+    (ETag (Name))))

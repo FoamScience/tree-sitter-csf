@@ -1,0 +1,95 @@
+================================================================================
+Structured macro with name
+================================================================================
+<ac:structured-macro ac:name="code"><ac:plain-text-body><![CDATA[hello]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect (CDStart) (CData) (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+AC parameter element
+================================================================================
+<ac:parameter ac:name="language">python</ac:parameter>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content (CharData))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+AC emoticon (self-closing)
+================================================================================
+<ac:emoticon ac:name="smile" ac:emoji-id="1f600" />
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_empty_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue))
+      (Attribute (Name) (AttValue)))))
+
+================================================================================
+AC rich text body
+================================================================================
+<ac:rich-text-body><p>Some <strong>rich</strong> text</p></ac:rich-text-body>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag (ac_tag_name))
+    (content
+      (element
+        (STag (Name))
+        (content
+          (CharData)
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name)))
+          (CharData))
+        (ETag (Name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+AC structured macro with parameter and body
+================================================================================
+<ac:structured-macro ac:name="info"><ac:parameter ac:name="title">Note</ac:parameter><ac:rich-text-body><p>Important info</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))

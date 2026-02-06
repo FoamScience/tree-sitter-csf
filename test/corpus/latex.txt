@@ -1,0 +1,133 @@
+================================================================================
+mathblock with CDATA body (DC Appfire)
+================================================================================
+<ac:structured-macro ac:name="mathblock"><ac:plain-text-body><![CDATA[E = mc^2]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect
+            (CDStart)
+            (CData)
+            (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+mathinline with CDATA body (DC Appfire)
+================================================================================
+<ac:structured-macro ac:name="mathinline"><ac:plain-text-body><![CDATA[\alpha + \beta]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect
+            (CDStart)
+            (CData)
+            (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+latex-formatting with CDATA body (Kolekti)
+================================================================================
+<ac:structured-macro ac:name="latex-formatting"><ac:plain-text-body><![CDATA[\int_0^\infty e^{-x} dx]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect
+            (CDStart)
+            (CData)
+            (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+eazy-math-inline with parameter body (Cloud)
+================================================================================
+<ac:structured-macro ac:name="eazy-math-inline"><ac:parameter ac:name="body">x^2 + y^2 = z^2</ac:parameter></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+easy-math-block with parameter body (Cloud)
+================================================================================
+<ac:structured-macro ac:name="easy-math-block"><ac:parameter ac:name="body">\sum_{i=1}^{n} i = \frac{n(n+1)}{2}</ac:parameter></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+mathblock with title parameter and CDATA body
+================================================================================
+<ac:structured-macro ac:name="mathblock"><ac:parameter ac:name="title">Einstein</ac:parameter><ac:plain-text-body><![CDATA[E = mc^2]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect
+            (CDStart)
+            (CData)
+            (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))

@@ -1,0 +1,199 @@
+================================================================================
+Info macro
+================================================================================
+<ac:structured-macro ac:name="info"><ac:rich-text-body><p>Info text</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+TOC macro (self-closing body)
+================================================================================
+<ac:structured-macro ac:name="toc" />
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_empty_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))))
+
+================================================================================
+Expand macro with title
+================================================================================
+<ac:structured-macro ac:name="expand"><ac:parameter ac:name="title">Details</ac:parameter><ac:rich-text-body><p>Hidden content</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Panel macro with title and body
+================================================================================
+<ac:structured-macro ac:name="panel"><ac:parameter ac:name="title">Panel Title</ac:parameter><ac:rich-text-body><p>Panel content</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Warning macro
+================================================================================
+<ac:structured-macro ac:name="warning"><ac:rich-text-body><p>Warning text</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Note macro
+================================================================================
+<ac:structured-macro ac:name="note"><ac:rich-text-body><p>Note text</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Tip macro
+================================================================================
+<ac:structured-macro ac:name="tip"><ac:rich-text-body><p>Tip text</p></ac:rich-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (element
+            (STag (Name))
+            (content (CharData))
+            (ETag (Name))))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+HTML macro with CDATA body
+================================================================================
+<ac:structured-macro ac:name="html"><ac:plain-text-body><![CDATA[<div>HTML content</div>]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect
+            (CDStart)
+            (CData)
+            (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Noformat macro with CDATA body
+================================================================================
+<ac:structured-macro ac:name="noformat"><ac:plain-text-body><![CDATA[raw preformatted text]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect
+            (CDStart)
+            (CData)
+            (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))

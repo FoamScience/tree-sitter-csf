@@ -1,0 +1,75 @@
+================================================================================
+Code macro with language and CDATA
+================================================================================
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">python</ac:parameter><ac:plain-text-body><![CDATA[def hello():
+    print("world")]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect (CDStart) (CData) (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Code macro with title and collapse
+================================================================================
+<ac:structured-macro ac:name="code"><ac:parameter ac:name="title">Example</ac:parameter><ac:parameter ac:name="language">javascript</ac:parameter><ac:parameter ac:name="collapse">true</ac:parameter><ac:plain-text-body><![CDATA[console.log("hi");]]></ac:plain-text-body></ac:structured-macro>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag
+      (ac_tag_name)
+      (Attribute (Name) (AttValue)))
+    (content
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag
+          (ac_tag_name)
+          (Attribute (Name) (AttValue)))
+        (content (CharData))
+        (ac_end_tag (ac_tag_name)))
+      (ac_element
+        (ac_start_tag (ac_tag_name))
+        (content
+          (CDSect (CDStart) (CData) (CDEnd)))
+        (ac_end_tag (ac_tag_name))))
+    (ac_end_tag (ac_tag_name))))
+
+================================================================================
+Empty CDATA section
+================================================================================
+<ac:plain-text-body><![CDATA[]]></ac:plain-text-body>
+--------------------------------------------------------------------------------
+
+(document
+  (ac_element
+    (ac_start_tag (ac_tag_name))
+    (content
+      (CDSect (CDStart) (CDEnd)))
+    (ac_end_tag (ac_tag_name))))

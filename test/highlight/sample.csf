@@ -1,0 +1,30 @@
+<!-- Page content -->
+<p>Hello <strong>world</strong> &amp; friends</p>
+<ac:structured-macro ac:name="code">
+  <ac:parameter ac:name="language">python</ac:parameter>
+  <ac:plain-text-body><![CDATA[def hello():
+    print("world")]]></ac:plain-text-body>
+</ac:structured-macro>
+<ac:structured-macro ac:name="info">
+  <ac:parameter ac:name="title">Important</ac:parameter>
+  <ac:rich-text-body>
+    <p>This is important information.</p>
+  </ac:rich-text-body>
+</ac:structured-macro>
+<ac:link>
+  <ri:page ri:content-title="Other Page" />
+  <ac:plain-text-body>Link text</ac:plain-text-body>
+</ac:link>
+<ac:emoticon ac:name="smile" />
+<ac:task-list>
+  <ac:task>
+    <ac:task-id>1</ac:task-id>
+    <ac:task-status>incomplete</ac:task-status>
+    <ac:task-body><p>Do something</p></ac:task-body>
+  </ac:task>
+</ac:task-list>
+<br />
+<ac:structured-macro ac:name="mathblock"><ac:plain-text-body><![CDATA[E = mc^2]]></ac:plain-text-body></ac:structured-macro>
+<ac:structured-macro ac:name="mathinline"><ac:plain-text-body><![CDATA[\alpha + \beta]]></ac:plain-text-body></ac:structured-macro>
+<ac:structured-macro ac:name="eazy-math-inline"><ac:parameter ac:name="body">x^2 + y^2 = z^2</ac:parameter></ac:structured-macro>
+<ac:structured-macro ac:name="latex-formatting"><ac:plain-text-body><![CDATA[\int_0^\infty e^{-x} dx]]></ac:plain-text-body></ac:structured-macro>
