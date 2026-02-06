@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-csf
 HOMEPAGE_URL := https://github.com/foamscience/tree-sitter-csf
-VERSION := 0.1.0
+VERSION := 0.1.1
 
 # repository
 SRC_DIR := src
