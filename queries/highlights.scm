@@ -6,8 +6,32 @@
 ; fragment parent-level conceal into multiple groups, each producing
 ; its own conceal icon (e.g. "ℹℹℹ" instead of "ℹ").
 ;
-; Tag structure is fully concealed, so highlighting it is unnecessary.
-; Only content visible after conceal needs highlighting.
+; Tag-level highlights (STag, ETag, etc.) are safe — they sit at the
+; same level as @conceal captures and coexist without fragmentation.
+; Concealed in normal mode; highlighted in insert mode.
+
+; ══════════════════════════════════════════════════════════════════════
+; Tag structure (visible in insert mode when conceal is off)
+; ══════════════════════════════════════════════════════════════════════
+
+; XHTML open/close/self-closing tags
+(STag) @tag
+(ETag) @tag
+(EmptyElemTag) @tag
+
+; AC namespace tags (Confluence macros, tasks, links, images)
+(ac_start_tag) @tag
+(ac_end_tag) @tag
+(ac_empty_tag) @tag
+
+; RI namespace tags (resource identifiers)
+(ri_start_tag) @tag
+(ri_end_tag) @tag
+(ri_empty_tag) @tag
+
+; CDATA delimiters
+(CDStart) @tag.delimiter
+(CDEnd) @tag.delimiter
 
 ; --- Content inside formatted elements ---
 
