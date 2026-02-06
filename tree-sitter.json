@@ -1,0 +1,46 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "csf",
+      "camelcase": "CSF",
+      "title": "CSF Tree Sitter parser",
+      "scope": "source.csf",
+      "file-types": [
+        "csf",
+        "atlassian_confluence",
+        "atlassian_jira",
+        "atlassian"
+      ],
+      "injection-regex": "^csf$",
+      "class-name": "TreeSitterCsf",
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "folds": "queries/folds.scm",
+      "indents": "queries/indents.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Confluence Storage Format grammar for Tree Sitter",
+    "authors": [
+      {
+        "name": "Mohammed Elwardi Fadeli",
+        "email": "elwardifadeli@gmail.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/FoamScience/tree-sitter-csf"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
